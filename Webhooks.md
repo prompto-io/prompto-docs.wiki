@@ -101,3 +101,9 @@ Content-Type: application/json
 |INVOICE_CANCELED|	When an invoice is canceled (if the invoice is paid, it cannot be canceled)|
 |INVOICE_PAID|	When an invoice is paid.|
 
+### Security
+For security reasons you have to protect your webhook URL with Basic Authentication, this credentials are configured in the Webhooks section of Prompto (decribed before).
+
+To check the integrity of the request body, we provide you a secret key. This key is used to hash the entire body using the HMAC with SHA-256 algorithm and the resulting hash is sent to you in the prompto-hash header of the request.
+
+Is strongly recomended that you check the header hash against your own generated hash using the provided key, if they dont match, consider to drop the request. This mechanisim prevents data injection to your system.
