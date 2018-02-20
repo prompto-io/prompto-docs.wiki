@@ -1,6 +1,4 @@
 
-
-
 ### Introduction
 Prompto can send information to other applications via Post Notifications, every time the system make an important action such as Create an Invoice, Process a Payment, etcetera; it makes a post with information to a previous stored URL.
 
@@ -27,7 +25,7 @@ When an action is triggered and a post notification occurs the body of the reque
 |eventType|String	|type of the event that fired the request
 |payload	|Object	|the modified entity
 
-We also sent three headers in the request:
+We also send three headers in the request:
 
 |Header| name	|Description
 | --- | --- | --- |
@@ -81,7 +79,7 @@ For example:
 }
 ```
 
-And the header (HMAC-SHA26 of the previous example with the key secret):
+And the header (HMAC-SHA26 of the previous example with the key _secret_):
 
 ```
 Authentication: dXNlcjpwYXNzd29yZA==
@@ -102,7 +100,7 @@ Content-Type: application/json
 |INVOICE_PAID|	When an invoice is paid.|
 
 ### Security
-For security reasons you have to protect your webhook URL with Basic Authentication, this credentials are configured in the Webhooks section of Prompto (decribed before).
+For security reasons you have to protect your webhook URL with Basic Authentication, this credentials are configured in the Webhooks section of Prompto (described before).
 
 To check the integrity of the request body, we provide you a secret key. This key is used to hash the entire body using the HMAC with SHA-256 algorithm and the resulting hash is sent to you in the prompto-hash header of the request.
 
