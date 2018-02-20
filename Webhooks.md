@@ -97,7 +97,7 @@ Content-Type: application/json
 |SUBSCRIPTION_DELINQIENT	| When the payment colud not be completed after the grace period.|
 |INVOICE_CREATED|	 When an invoice is created (but not paid)|
 |INVOICE_CANCELED|	When an invoice is canceled (if the invoice is paid, it cannot be canceled)|
-|INVOICE_PAID|	When an invoice is paid.|
+|PAYMENT_SUCCESFUL|	When an invoice is paid.|
 
 ### Security
 For security reasons you have to protect your webhook URL with Basic Authentication, this credentials are configured in the Webhooks section of Prompto (described before).
