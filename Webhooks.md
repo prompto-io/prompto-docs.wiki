@@ -34,3 +34,70 @@ We also sent three headers in the request:
 |Authentication|	the header used in Basic Auth to send the user and the password|
 |prompto-hash|	header used to send the hashed body using HMAC with SHA-256; with the Key provided in the configuration.|
 |Content-Type|	type of the body always be: "application/json"|
+
+For example:
+
+```json
+{
+    "id": "2f3a48a9-cf3a-499c-b645-e2f62bfe7bf5",
+    "timestamp": 1518647730400,
+    "eventType": "INVOICE_PAID",
+    "payload": {
+    			"invoice": {
+    			"_id": "2f3a48a9-cf3a-499c-b645-e2f62bfe7bf5",
+    			"createDate": 1518647741882,
+    			"partnerId": "31e58ae4-0c33-416e-8ebe-0ba6f0f68a3e",
+    			"branchId": null,
+    			"sandbox": false,
+    			"fromDate": 1518647730400,
+    			"toDate": 1518647730400,
+    			"expires": 1818129731000,
+    			"amount": 200.0,
+    			"tax": 0.0,
+    			"discount": 0,
+    			"interest": null,
+    			"others": 0,
+    			"grandTotal": 200.00,
+    			"currency": "USD",
+    			"status": "UNAPPROVED",
+    			"purchaseOrder": null,
+    			"description": "An awesome service",
+    			"concept": "INITIAL_PAYMENT",
+    			"productReferenceId": null,
+    			"productType": "SUBSCRIPTION",
+    			"masterInvoice": null,
+    			"retries": null,
+    			"paymentNumber": 1,
+    			"paidDate": null,
+    			"paymentMethodId": null,
+    			"dueDate": 1818129731000,
+    			"owner": "8db417de-b200-490a-b067-b93675d24a16",
+    			"ownerEmail": "eduardo.rodriguez@ksquareinc.com",
+    			"metadata": null,
+    			"paymentMethodType": null,
+    			"company": "Las pelotas de Carey"
+    		}
+    }
+}
+```
+
+And the header (HMAC-SHA26 of the previous example with the key secret):
+
+```
+Authentication: dXNlcjpwYXNzd29yZA==
+prompto-hash: 006c96caa1add9c38fc329e477a48523389a2b321e73e2d380ec23c7017f21b0
+Content-Type: application/json
+```
+
+### Available events
+
+|Type	|Description|
+| --- | --- |
+|SUBSCRIPTION_CREATED|	When an user is suscribed to a plan but the initial payment is not completed |
+|SUBSCRIPTION_STARTED|	When a plan starts by paying the initial payment.|
+|SUBSCRIPTION_CANCELED|	When a susbcription is canceled.|
+|SUBSCRIPTION_DELINQIENT	| When the payment colud not be completed after the grace period.|
+|INVOICE_CREATED|	 When an invoice is created (but not paid)|
+|INVOICE_CANCELED|	When an invoice is canceled (if the invoice is paid, it cannot be canceled)|
+|INVOICE_PAID|	When an invoice is paid.|
+
