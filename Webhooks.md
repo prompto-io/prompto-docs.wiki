@@ -27,8 +27,8 @@ When an action is triggered and a post notification occurs the body of the reque
 
 We also send three headers in the request:
 
-|Header| name	|Description
-| --- | --- | --- |
+|Header name	|Description
+| --- | --- |
 |Authentication|	the header used in Basic Auth to send the user and the password|
 |prompto-hash|	header used to send the hashed body using HMAC with SHA-256; with the Key provided in the configuration.|
 |Content-Type|	type of the body always be: "application/json"|
