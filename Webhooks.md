@@ -41,40 +41,41 @@ For example:
     "timestamp": 1518647730400,
     "eventType": "INVOICE_PAID",
     "payload": {
-    			"invoice": {
-    			"_id": "2f3a48a9-cf3a-499c-b645-e2f62bfe7bf5",
-    			"createDate": 1518647741882,
-    			"partnerId": "31e58ae4-0c33-416e-8ebe-0ba6f0f68a3e",
-    			"branchId": null,
-    			"sandbox": false,
-    			"fromDate": 1518647730400,
-    			"toDate": 1518647730400,
-    			"expires": 1818129731000,
-    			"amount": 200.0,
-    			"tax": 0.0,
-    			"discount": 0,
-    			"interest": null,
-    			"others": 0,
-    			"grandTotal": 200.00,
-    			"currency": "USD",
-    			"status": "UNAPPROVED",
-    			"purchaseOrder": null,
-    			"description": "An awesome service",
-    			"concept": "INITIAL_PAYMENT",
-    			"productReferenceId": null,
-    			"productType": "SUBSCRIPTION",
-    			"masterInvoice": null,
-    			"retries": null,
-    			"paymentNumber": 1,
-    			"paidDate": null,
-    			"paymentMethodId": null,
-    			"dueDate": 1818129731000,
-    			"owner": "8db417de-b200-490a-b067-b93675d24a16",
-    			"ownerEmail": "eduardo.rodriguez@ksquareinc.com",
-    			"metadata": null,
-    			"paymentMethodType": null,
-    			"company": "Las pelotas de Carey"
-    		}
+        "invoice": {
+		"_id": "2f3a48a9-cf3a-499c-b645-e2f62bfe7bf5",
+		"createDate": 1518647741882,
+		"partnerId": "31e58ae4-0c33-416e-8ebe-0ba6f0f68a3e",
+		"branchId": null,
+		"sandbox": false,
+		"fromDate": 1518647730400,
+		"toDate": 1518647730400,
+		"expires": 1818129731000,
+		"amount": 200.0,
+		"tax": 0.0,
+		"discount": 0,
+		"interest": null,
+		"others": 0,
+		"grandTotal": 200.00,
+		"currency": "USD",
+		"status": "UNAPPROVED",
+		"purchaseOrder": null,
+		"description": "An awesome service",
+		"concept": "INITIAL_PAYMENT",
+		"productReferenceId": null,
+		"productType": "SUBSCRIPTION",
+		"masterInvoice": null,
+		"retries": null,
+		"paymentNumber": 1,
+		"paidDate": null,
+		"paymentMethodId": null,
+		"dueDate": 1818129731000,
+		"owner": "8db417de-b200-490a-b067-b93675d24a16",
+		"ownerEmail": "eduardo.rodriguez@ksquareinc.com",
+		"metadata": null,
+		"paymentMethodType": null,
+	        "company": "Las pelotas de Carey"
+	}
+    
     }
 }
 ```
@@ -102,6 +103,6 @@ Content-Type: application/json
 ### Security
 For security reasons you have to protect your webhook URL with Basic Authentication, this credentials are configured in the Webhooks section of Prompto (described before).
 
-To check the integrity of the request body, we provide you a secret key. This key is used to hash the entire body using the HMAC with SHA-256 algorithm and the resulting hash is sent to you in the prompto-hash header of the request.
+To check the integrity of the request body, we provide you a secret key. This key is used to hash the entire body using the HMAC with SHA-256 algorithm. The resulting hash is sent to you in the _prompto-hash_ header of the request.
 
 Is strongly recomended that you check the header hash against your own generated hash using the provided key, if they dont match, consider to drop the request. This mechanisim prevents data injection to your system.
